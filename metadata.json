@@ -1,0 +1,6 @@
+{
+  "name": "المدرسة الطبية",
+  "description": "منصة المدرسة الطبية المتخصصة في التمريض والإسعافات الأولية والصيدلة والتشريح التطبيقي والدورات الوجاهية مع التسجيل عبر الواتساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

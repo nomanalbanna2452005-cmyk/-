@@ -1,0 +1,1112 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or staff profile information stored per authenticated UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "photo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30000
+        },
+        "visits": {
+          "type": "integer"
+        },
+        "hoursCompleted": {
+          "type": "integer"
+        },
+        "lecturesAttended": {
+          "type": "integer"
+        },
+        "lastVisitAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "specialty", "phone", "bio", "photo", "updatedAt"]
+    },
+    "Moderator": {
+      "title": "Moderator",
+      "description": "Delegated moderator authorized by site owners to review requests and manage courses.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    },
+    "BannedUser": {
+      "title": "BannedUser",
+      "description": "Blocked user account managed by site owners and admins. Owner emails cannot be banned.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "photo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "bannedBy": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "name", "photo", "reason", "bannedBy", "createdAt"]
+    },
+    "JoinRequest": {
+      "title": "JoinRequest",
+      "description": "Student request to unlock online medical courses.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["jawwalpay", "palpay", "bop"]
+        },
+        "receiptRef": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "receiptImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120000
+        },
+        "requestedCourseIds": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_\\-]+$"
+          }
+        },
+        "approvedCourseIds": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_\\-]+$"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewedByUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reviewedByName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "reviewedByEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "activationSource": {
+          "type": "string",
+          "enum": ["payment_request", "direct_grant"]
+        },
+        "adminNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "specialty",
+        "note",
+        "paymentMethod",
+        "receiptRef",
+        "receiptImage",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InPersonCourse": {
+      "title": "InPersonCourse",
+      "description": "An in-person training course displayed like online courses with WhatsApp registration.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "date": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "place": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "seats": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["nursing", "pharmacy", "emergency", "anatomy"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "createdByRole": {
+          "type": "string",
+          "enum": ["admin", "moderator", ""]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "level",
+        "date",
+        "place",
+        "seats",
+        "description",
+        "imageKey",
+        "imageUrl",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InPersonRegistration": {
+      "title": "InPersonRegistration",
+      "description": "A student registration record for an in-person course.",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\- ()]+$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["courseId", "uid", "name", "phone", "note", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Student inquiry submitted through the contact form.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "message", "createdAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-managed wallet numbers and Bank of Palestine account details.",
+      "type": "object",
+      "properties": {
+        "jawwalPayNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "palPayNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "bopAccountName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "bopAccountNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "bopIban": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "jawwalPayNumber",
+        "palPayNumber",
+        "bopAccountName",
+        "bopAccountNumber",
+        "bopIban",
+        "updatedAt"
+      ]
+    },
+    "SiteStats": {
+      "title": "SiteStats",
+      "description": "Aggregate site visitor counter readable only by admins.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["totalVisits", "updatedAt"]
+    },
+    "PresenceSession": {
+      "title": "PresenceSession",
+      "description": "Anonymous active session heartbeat for real-time online count (admin-readable only).",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isSignedIn": {
+          "type": "boolean"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sessionId", "isSignedIn", "lastSeen"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of administrative and moderator actions.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["admin", "moderator"]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["action", "actorUid", "actorName", "actorEmail", "actorRole", "details", "createdAt"]
+    },
+    "UniqueVisitor": {
+      "title": "UniqueVisitor",
+      "description": "Deduplicated unique visitor marker keyed by account UID (u_<uid>) or guest browser ID (g_<id>), readable only by admins.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["account", "guest"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["kind", "updatedAt"]
+    },
+    "SupportChat": {
+      "title": "SupportChat",
+      "description": "Live support conversation thread between a verified student (chatId == studentUid) and site admins/moderators.",
+      "type": "object",
+      "properties": {
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "studentEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "studentPhoto": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "assigned", "closed"]
+        },
+        "assignedAdminUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "assignedAdminName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "assignedAdminEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "lastMessageText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "lastMessageSenderRole": {
+          "type": "string",
+          "enum": ["student", "admin", "system"]
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unreadByAdmin": {
+          "type": "boolean"
+        },
+        "unreadByStudent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentUid",
+        "studentName",
+        "studentEmail",
+        "studentPhoto",
+        "status",
+        "assignedAdminUid",
+        "assignedAdminName",
+        "assignedAdminEmail",
+        "lastMessageText",
+        "lastMessageSenderRole",
+        "lastMessageAt",
+        "unreadByAdmin",
+        "unreadByStudent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportChatMessage": {
+      "title": "SupportChatMessage",
+      "description": "Immutable message inside a live support chat thread (student, admin, or system handover notice).",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "admin", "system"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderUid", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "OnlineCourse": {
+      "title": "OnlineCourse",
+      "description": "Custom online medical course added by admins and displayed alongside the base online courses.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "units": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["nursing", "pharmacy", "emergency", "anatomy"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "lessonsPublished": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "createdByRole": {
+          "type": "string",
+          "enum": ["admin", "moderator", ""]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "level",
+        "units",
+        "description",
+        "imageKey",
+        "imageUrl",
+        "lessonsPublished",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verifiable digital completion certificate issued by admins for online or in-person students.",
+      "type": "object",
+      "properties": {
+        "certCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "studentGender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "courseType": {
+          "type": "string",
+          "enum": ["online", "inperson"]
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "issueDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "issuedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "issuedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "certCode",
+        "studentUid",
+        "studentName",
+        "courseId",
+        "courseTitle",
+        "courseType",
+        "specialty",
+        "issueDate",
+        "grade",
+        "instructorName",
+        "issuedByUid",
+        "issuedByName",
+        "revoked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentReview": {
+      "title": "StudentReview",
+      "description": "Authentic student review awaiting admin approval before public display.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "courseType": {
+          "type": "string",
+          "enum": ["online", "inperson"]
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "specialty",
+        "courseType",
+        "rating",
+        "comment",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Per-student, per-session attendance entry for both online and in-person courses managed by admins.",
+      "type": "object",
+      "properties": {
+        "courseType": {
+          "type": "string",
+          "enum": ["online", "inperson"]
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "التمريض والعناية السريرية",
+            "الإسعافات الأولية والطوارئ",
+            "الصيدلة والمختبرات الطبية",
+            "التشريح ووظائف الأعضاء"
+          ]
+        },
+        "sessionDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "sessionTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent", "excused"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "recordedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "courseType",
+        "courseId",
+        "courseTitle",
+        "specialty",
+        "sessionDate",
+        "sessionTitle",
+        "instructorName",
+        "studentUid",
+        "studentName",
+        "status",
+        "note",
+        "recordedByUid",
+        "recordedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to the owner and admins."
+    },
+    "/moderators/{email}": {
+      "schema": { "$ref": "#/entities/Moderator" },
+      "description": "List of delegated moderators managed strictly by owner emails."
+    },
+    "/banned_users/{email}": {
+      "schema": { "$ref": "#/entities/BannedUser" },
+      "description": "List of blocked accounts managed by owners and moderators (owner emails protected)."
+    },
+    "/requests/{uid}": {
+      "schema": { "$ref": "#/entities/JoinRequest" },
+      "description": "Online course access requests reviewed by owners and moderators."
+    },
+    "/inperson_courses/{courseId}": {
+      "schema": { "$ref": "#/entities/InPersonCourse" },
+      "description": "Publicly readable catalog of in-person courses managed by admins."
+    },
+    "/inperson_regs/{regId}": {
+      "schema": { "$ref": "#/entities/InPersonRegistration" },
+      "description": "Student registrations for in-person courses with PII isolation."
+    },
+    "/contact_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Student inquiries readable only by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Publicly readable payment account configuration editable only by admins."
+    },
+    "/site_stats/{statId}": {
+      "schema": { "$ref": "#/entities/SiteStats" },
+      "description": "Aggregate visitor counter readable strictly by admins and incrementable by visitors."
+    },
+    "/presence/{sessionId}": {
+      "schema": { "$ref": "#/entities/PresenceSession" },
+      "description": "Anonymous active session heartbeats readable strictly by admins."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log of moderator and admin actions readable only by admins."
+    },
+    "/unique_visitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/UniqueVisitor" },
+      "description": "Unique visitors deduplicated by Firebase Auth UID (u_<uid>) or persistent guest browser ID (g_<id>)."
+    },
+    "/support_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/SupportChat" },
+      "description": "Live support chat threads isolated to the owning student and verified admins/moderators."
+    },
+    "/support_chats/{chatId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/SupportChatMessage" },
+      "description": "Immutable chat messages and system transfer notices inside a support conversation."
+    },
+    "/online_courses/{courseId}": {
+      "schema": { "$ref": "#/entities/OnlineCourse" },
+      "description": "Publicly readable catalog of custom online medical courses managed by admins."
+    },
+    "/certificates/{certCode}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Verifiable certificates readable publicly strictly by exact code, listable by owning student or admins, and managed by admins."
+    },
+    "/reviews/{uid}": {
+      "schema": { "$ref": "#/entities/StudentReview" },
+      "description": "Authentic student reviews readable publicly once approved, editable by author, and moderated by admins."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Per-student, per-session attendance logs for online and in-person courses isolated to admins and the owning student."
+    }
+  }
+}
